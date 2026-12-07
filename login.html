@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AttendPro - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-page">
+
+    <div class="login-layout">
+
+        <!-- LEFT SIDE: LOGIN FORM -->
+        <div class="login-section">
+
+            <div class="login-content">
+                <a href="index.html" class="back-home">
+    ← Main Menu
+</a>
+
+                <h1 class="login-logo">Attend<span>Pro</span></h1>
+
+                <h2>Login</h2>
+                <p class="login-description">
+                    Enter your account details
+                </p>
+
+                <form id="loginForm" class="login-form">
+
+                    <div class="login-field">
+                        <label for="loginEmail">Email Address</label>
+                        <input
+                            type="email"
+                            id="loginEmail"
+                            placeholder="Enter your email"
+                            required>
+                    </div>
+
+                    <div class="login-field">
+                        <label for="loginPassword">Password</label>
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            placeholder="Enter your password"
+                            required>
+                    </div>
+
+                    <button type="submit" class="auth-btn">
+                        Login
+                    </button>
+
+                </form>
+
+                <p id="loginMessage" class="auth-message"></p>
+
+                <p class="auth-link">
+                    Don't have an account?
+                    <a href="register.html">Sign Up</a>
+                </p>
+
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE: WELCOME IMAGE -->
+        <div class="login-visual">
+
+            <div class="welcome-content">
+
+                <!-- Student illustration -->
+                <svg class="student-illustration"
+                     viewBox="0 0 500 350"
+                     xmlns="http://www.w3.org/2000/svg">
+
+                    <!-- Ground -->
+                    <ellipse cx="250" cy="315" rx="155" ry="13"
+                             fill="#ffffff" opacity="0.9"/>
+
+                    <!-- Student 1 -->
+                    <circle cx="145" cy="105" r="20" fill="#e9a477"/>
+                    <path d="M125 100 Q145 65 165 100"
+                          fill="#25345d"/>
+                    <path d="M128 130 L165 130 L178 220
+                             L115 220 Z" fill="#ffffff"/>
+                    <path d="M128 215 L120 300 L140 300
+                             L150 230 L158 300 L178 300
+                             L170 215 Z" fill="#26385f"/>
+                    <path d="M127 140 L100 190 L110 200
+                             L140 165" fill="#e9a477"/>
+                    <path d="M165 140 L190 185 L180 195
+                             L155 165" fill="#e9a477"/>
+
+                    <!-- Student 2 -->
+                    <circle cx="250" cy="85" r="22" fill="#d99b70"/>
+                    <path d="M228 80 Q250 48 273 80"
+                          fill="#25345d"/>
+                    <path d="M228 112 L272 112 L285 220
+                             L215 220 Z" fill="#ffffff"/>
+                    <path d="M225 215 L220 300 L240 300
+                             L250 230 L260 300 L280 300
+                             L275 215 Z" fill="#d5e4f5"/>
+                    <path d="M230 125 L200 80 L190 90
+                             L220 155" fill="#d99b70"/>
+                    <path d="M270 125 L300 75 L310 85
+                             L280 155" fill="#d99b70"/>
+
+                    <!-- Student 3 -->
+                    <circle cx="355" cy="105" r="20" fill="#a96f4d"/>
+                    <path d="M335 100 Q355 65 375 100"
+                          fill="#25345d"/>
+                    <path d="M335 130 L375 130 L390 220
+                             L320 220 Z" fill="#ffffff"/>
+                    <path d="M330 215 L325 300 L345 300
+                             L355 230 L365 300 L385 300
+                             L380 215 Z" fill="#64748b"/>
+                    <path d="M335 140 L310 190 L320 200
+                             L350 165" fill="#a96f4d"/>
+                    <path d="M375 140 L400 185 L390 195
+                             L365 165" fill="#a96f4d"/>
+
+                    <!-- Speech bubble -->
+                    <rect x="215" y="5" width="75" height="55"
+                          rx="12" fill="white"/>
+                    <path d="M245 60 L255 75 L265 60"
+                          fill="white"/>
+                    <circle cx="237" cy="32" r="4" fill="#4054e8"/>
+                    <circle cx="252" cy="32" r="4" fill="#4054e8"/>
+                    <circle cx="267" cy="32" r="4" fill="#4054e8"/>
+
+                </svg>
+
+                <h2>Welcome to <strong>Student Portal</strong></h2>
+
+                <p>
+                    Login to access your account
+                    and manage student attendance.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="auth.js"></script>
+
+</body>
+</html>

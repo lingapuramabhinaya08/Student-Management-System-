@@ -1,0 +1,963 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AttendPro - Student Attendance Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="app-container">
+
+    <main class="main-content">
+
+        <!-- MAIN MENU -->
+        <section id="main-menu" class="page active">
+            <div class="main-navigation">
+                <p class="menu-heading">MAIN MENU</p>
+
+
+                <nav class="nav-items">
+                    
+<a href="#" class="nav-link" data-page="dashboard">
+    <span class="nav-icon">📊</span>
+    <span>Dashboard</span>
+</a>
+
+<a href="#" class="nav-link" data-page="students">
+    <span class="nav-icon">👥</span>
+    <span>Student Management</span>
+</a>
+
+<a href="#" class="nav-link" data-page="classes">
+    <span class="nav-icon">🏫</span>
+    <span>Class Management</span>
+</a>
+
+<a href="#" class="nav-link" data-page="attendance">
+    <span class="nav-icon">📅</span>
+    <span>Daily Attendance</span>
+</a>
+
+<a href="#" class="nav-link" data-page="attendance-reports">
+    <span class="nav-icon">📈</span>
+    <span>Attendance Report</span>
+</a>
+
+<a href="#" class="nav-link" data-page="history">
+    <span class="nav-icon">🕒</span>
+    <span>Student Attendance History</span>
+</a>
+
+<a href="#" class="nav-link" data-page="leaves">
+    <span class="nav-icon">🍃</span>
+    <span>Leave Management</span>
+</a>
+
+<a href="#" class="nav-link" data-page="analytics">
+    <span class="nav-icon">📉</span>
+    <span>Analytics & Insights</span>
+</a>
+
+<a href="#" class="nav-link" data-page="notifications">
+    <span class="nav-icon">🔔</span>
+    <span>Notifications</span>
+</a>
+
+<a href="#" class="nav-link" data-page="reports">
+    <span class="nav-icon">📄</span>
+    <span>Reports</span>
+</a>
+
+
+<a href="login.html" class="nav-link">
+    <span class="nav-icon">🔐</span>
+    <span>Login</span>
+</a>
+
+<a href="register.html" class="nav-link">
+    <span class="nav-icon">👤</span>
+    <span>Register</span>
+</a>
+
+                </nav>
+            </div>
+        </section>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page">
+            <button type="button" class="btn" onclick="showPage('main-menu')">
+                ← Main Menu
+            </button>
+
+            <div class="page-header">
+                <h2>Dashboard</h2>
+                <p>Welcome to AttendPro Dashboard.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Students</h3>
+                    <h2 id="dashboardStudents">600</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Classes</h3>
+                    <h2 id="dashboardClasses">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Present Today</h3>
+                    <h2 id="dashboardPresent">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Absent Today</h3>
+                    <h2 id="dashboardAbsent">0</h2>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Welcome to AttendPro</h3>
+                <p>Manage students, classes and daily attendance from one place.</p>
+            </div>
+        </section>
+
+        <!-- STUDENT MANAGEMENT -->
+        <section id="students" class="page">
+            <button type="button" class="btn" onclick="showPage('main-menu')">
+                ← Main Menu
+            </button>
+
+            <div class="page-header">
+                <h2>Student Management</h2>
+                <p>Add, edit, search and manage student details.</p>
+            </div>
+
+            <div class="panel">
+                <h3>Add New Student</h3>
+
+                <form id="studentForm">
+                    <div class="form-group">
+                        <label for="studentName">Student Name</label>
+                        <input type="text" id="studentName"
+                               placeholder="Enter student name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rollNumber">Roll Number</label>
+                        <input type="text" id="rollNumber"
+                               placeholder="Enter roll number" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentClass">Class</label>
+                        <select id="studentClass" required>
+                            <option value="">Select Class</option>
+                            <option>Class 1</option>
+                            <option>Class 2</option>
+                            <option>Class 3</option>
+                            <option>Class 4</option>
+                            <option>Class 5</option>
+                            <option>Class 6</option>
+                            <option>Class 7</option>
+                            <option>Class 8</option>
+                            <option>Class 9</option>
+                            <option>Class 10</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentSection">Section</label>
+                        <select id="studentSection" required>
+                            <option value="">Select Section</option>
+                            <option>A</option>
+                            <option>B</option>
+                            <option>C</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn" id="studentSubmit">
+                        Add Student
+                    </button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h3>Student List</h3>
+
+                <input
+    type="text"
+    id="studentName"
+    placeholder="Generated automatically"
+    readonly
+    required
+>
+
+<input
+    type="text"
+    id="rollNumber"
+    placeholder="Generated automatically"
+    readonly
+    required
+>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Roll Number</th>
+                                <th>Class</th>
+                                <th>Section</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- CLASS MANAGEMENT -->
+        <section id="classes" class="page">
+            <button type="button" class="btn" onclick="showPage('main-menu')">
+                ← Main Menu
+            </button>
+
+            <div class="page-header">
+                <h2>Class Management</h2>
+                <p>View available classes and manage sections.</p>
+            </div>
+
+            <div class="panel">
+                <h3>Add New Class</h3>
+
+                <form id="classForm">
+                    <div class="form-group">
+                        <label for="className">Class Name</label>
+                        <select id="className" required>
+                            <option value="">Select Class</option>
+                            <option>Class 1</option>
+                            <option>Class 2</option>
+                            <option>Class 3</option>
+                            <option>Class 4</option>
+                            <option>Class 5</option>
+                            <option>Class 6</option>
+                            <option>Class 7</option>
+                            <option>Class 8</option>
+                            <option>Class 9</option>
+                            <option>Class 10</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="classSection">Section</label>
+                        <select id="classSection" required>
+                            <option value="">Select Section</option>
+                            <option>A</option>
+                            <option>B</option>
+                            <option>C</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn" id="classSubmit">
+                        Add Class
+                    </button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h3>Managed Classes</h3>
+
+                <input type="text" id="searchClass"
+                       placeholder="Search classes...">
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Class Name</th>
+                                <th>Section</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="classTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Available Classes & Sections</h3>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Class Name</th>
+                                <th>Section A</th>
+                                <th>Section B</th>
+                                <th>Section C</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Class 1</td><td>Available</td><td>Available</td><td>Available</td></tr>
+                            <tr><td>Class 2</td><td>Available</td><td>Available</td><td>Available</td></tr>
+                            <tr><td>Class 3</td><td>Available</td><td>Available</td><td>Available</td></tr>
+                            <tr><td>Class 4</td><td>Available</td><td>Available</td><td>Available</td></tr>
+                            <tr><td>Class 5</td><td>Available</td><td>Available</td><td>Available</td></tr>
+                            <tr><td>Class 6</td><td>Available</td><td>Available</td><td>Available</td></tr>
+                            <tr><td>Class 7</td><td>Available</td><td>Available</td><td>Available</td></tr>
+                            <tr><td>Class 8</td><td>Available</td><td>Available</td><td>Available</td></tr>
+                            <tr><td>Class 9</td><td>Available</td><td>Available</td><td>Available</td></tr>
+                            <tr><td>Class 10</td><td>Available</td><td>Available</td><td>Available</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- DAILY ATTENDANCE -->
+        <section id="attendance" class="page">
+            <button type="button" class="btn" onclick="showPage('main-menu')">
+                ← Main Menu
+            </button>
+
+            <div class="page-header">
+                <h2>Daily Attendance</h2>
+                <p>Class-wise and section-wise student attendance.</p>
+            </div>
+
+            <div class="panel">
+                <h3>Attendance Details</h3>
+
+                <div class="form-group">
+                    <label for="attendanceDate">Select Date</label>
+                    <input type="date" id="attendanceDate">
+                </div>
+
+                <div class="form-group">
+                    <label for="attendanceClass">Select Class</label>
+                    <select id="attendanceClass">
+                        <option value="">Select Class</option>
+                        <option>Class 1</option>
+                        <option>Class 2</option>
+                        <option>Class 3</option>
+                        <option>Class 4</option>
+                        <option>Class 5</option>
+                        <option>Class 6</option>
+                        <option>Class 7</option>
+                        <option>Class 8</option>
+                        <option>Class 9</option>
+                        <option>Class 10</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="dayType">Day Type</label>
+                    <select id="dayType">
+                        <option value="Working Day">Working Day</option>
+                        <option value="Holiday">Holiday</option>
+                    </select>
+                </div>
+
+                <button type="button" class="btn" id="loadStudents">
+                    Load Class Attendance
+                </button>
+            </div>
+
+            <div class="panel">
+                <h3>Attendance Summary</h3>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Students</h3>
+                        <h2 id="totalCount">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Present</h3>
+                        <h2 id="presentCount">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Absent</h3>
+                        <h2 id="absentCount">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Late / Leave</h3>
+                        <h2 id="otherCount">0</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION A -->
+            <div class="panel">
+                <h3>Section A</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Roll Number</th>
+                                <th>Attendance Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sectionATable">
+                            <tr><td colspan="3">Load a class to view students.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- SECTION B -->
+            <div class="panel">
+                <h3>Section B</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Roll Number</th>
+                                <th>Attendance Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sectionBTable">
+                            <tr><td colspan="3">Load a class to view students.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- SECTION C -->
+            <div class="panel">
+                <h3>Section C</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Roll Number</th>
+                                <th>Attendance Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sectionCTable">
+                            <tr><td colspan="3">Load a class to view students.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel">
+                <button type="button" class="btn" id="saveAttendance">
+                    Save Attendance
+                </button>
+                <p id="attendanceMessage"></p>
+            </div>
+        </section>
+
+        <!-- ATTENDANCE REPORT -->
+        <section id="attendance-reports" class="page">
+            <button type="button" class="btn" onclick="showPage('main-menu')">
+                ← Main Menu
+            </button>
+
+            <div class="page-header">
+                <h2>Attendance Report</h2>
+                <p>View attendance records by date and class.</p>
+            </div>
+
+            <div class="panel">
+                <h3>Attendance Report</h3>
+                <p>Attendance reports will be connected to saved records.</p>
+                <div class="report-controls">
+
+    <label>Select Class</label>
+
+    <select id="reportClass" required>
+        <option value="">Select Class</option>
+        <option value="Class 1">Class 1</option>
+        <option value="Class 2">Class 2</option>
+        <option value="Class 3">Class 3</option>
+        <option value="Class 4">Class 4</option>
+        <option value="Class 5">Class 5</option>
+        <option value="Class 6">Class 6</option>
+        <option value="Class 7">Class 7</option>
+        <option value="Class 8">Class 8</option>
+        <option value="Class 9">Class 9</option>
+        <option value="Class 10">Class 10</option>
+    </select>
+
+    <button type="button" id="generateReport">
+        Generate Report
+    </button>
+
+</div>
+
+<div id="reportSummary"></div>
+
+<div style="overflow-x:auto; margin-top:20px;">
+
+    <table>
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>Roll Number</th>
+                <th>Section</th>
+                <th>Total Days</th>
+                <th>Present</th>
+                <th>Absent</th>
+                <th>Late</th>
+                <th>Leave</th>
+                <th>Percentage</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody id="attendanceReportTable">
+        </tbody>
+    </table>
+
+</div>
+            </div>
+        </section>
+
+        
+<!-- STUDENT ATTENDANCE HISTORY -->
+<section id="history" class="page">
+
+    <button type="button" class="btn" onclick="showPage('main-menu')">
+        ← Main Menu
+    </button>
+
+    <div class="page-header">
+        <h2>Student Attendance History</h2>
+        <p>View individual student attendance records.</p>
+    </div>
+
+    <div class="panel">
+        <h3>Search Student History</h3>
+
+        <div class="form-group">
+            <label for="historyClass">Select Class</label>
+            <select id="historyClass">
+                <option value="">Select Class</option>
+                <option>Class 1</option>
+                <option>Class 2</option>
+                <option>Class 3</option>
+                <option>Class 4</option>
+                <option>Class 5</option>
+                <option>Class 6</option>
+                <option>Class 7</option>
+                <option>Class 8</option>
+                <option>Class 9</option>
+                <option>Class 10</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="historySection">Select Section</label>
+            <select id="historySection">
+                <option value="">Select Section</option>
+                <option>A</option>
+                <option>B</option>
+                <option>C</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="historyRoll">Student Roll Number</label>
+            <input type="number" id="historyRoll"
+                   min="1" max="20"
+                   placeholder="Enter roll number">
+        </div>
+
+        <button type="button" class="btn" id="historySearch">
+            Search History
+        </button>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Student Name</th>
+                        <th>Roll Number</th>
+                        <th>Class</th>
+                        <th>Section</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="historyTable">
+                    <tr>
+                        <td colspan="6">Search for a student to view history.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+       
+<!-- LEAVE MANAGEMENT -->
+<section id="leaves" class="page">
+    <button type="button" class="btn" onclick="showPage('main-menu')">
+        ← Main Menu
+    </button>
+
+    <div class="page-header">
+        <h2>Leave Management</h2>
+        <p>Manage student leave applications.</p>
+    </div>
+
+    <div class="panel">
+        <h3>Apply for Leave</h3>
+
+        <form id="leaveForm">
+            <div class="form-group">
+                <label for="leaveStudent">Select Student</label>
+                <select id="leaveStudent" required>
+                    <option value="">Select Student</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="leaveFrom">From Date</label>
+                <input type="date" id="leaveFrom" required>
+            </div>
+
+            <div class="form-group">
+                <label for="leaveTo">To Date</label>
+                <input type="date" id="leaveTo" required>
+            </div>
+
+            <div class="form-group">
+                <label for="leaveReason">Reason</label>
+                <textarea id="leaveReason"
+                    placeholder="Enter reason for leave"
+                    required></textarea>
+            </div>
+
+            <button type="submit" class="btn">
+                Submit Application
+            </button>
+        </form>
+
+        <p id="leaveMessage"></p>
+    </div>
+
+    <div class="panel">
+        <h3>Leave Applications</h3>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Roll Number</th>
+                        <th>Class</th>
+                        <th>Section</th>
+                        <th>From Date</th>
+                        <th>To Date</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="leaveTable"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+
+       
+<!-- ANALYTICS & INSIGHTS -->
+<section id="analytics" class="page">
+
+    <button type="button" class="btn"
+        onclick="showPage('main-menu')">
+        ← Main Menu
+    </button>
+
+    <div class="page-header">
+        <h2>Analytics & Insights</h2>
+        <p>Understand student attendance performance.</p>
+    </div>
+
+    <div class="panel">
+        <h3>Attendance Analytics</h3>
+
+        <div class="form-group">
+            <label for="analyticsClass">Select Class</label>
+            <select id="analyticsClass">
+                <option value="">Select Class</option>
+                <option>Class 1</option>
+                <option>Class 2</option>
+                <option>Class 3</option>
+                <option>Class 4</option>
+                <option>Class 5</option>
+                <option>Class 6</option>
+                <option>Class 7</option>
+                <option>Class 8</option>
+                <option>Class 9</option>
+                <option>Class 10</option>
+            </select>
+        </div>
+
+        <button type="button" class="btn"
+            id="generateAnalytics">
+            Generate Analytics
+        </button>
+    </div>
+
+    <div class="panel">
+        <h3>Attendance Overview</h3>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Records</h3>
+                <h2 id="analyticsTotal">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Present</h3>
+                <h2 id="analyticsPresent">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Absent</h3>
+                <h2 id="analyticsAbsent">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Late</h3>
+                <h2 id="analyticsLate">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Leave</h3>
+                <h2 id="analyticsLeave">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Attendance Rate</h3>
+                <h2 id="analyticsPercentage">0%</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3>Section-wise Attendance</h3>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Section</th>
+                        <th>Total Records</th>
+                        <th>Present</th>
+                        <th>Absent</th>
+                        <th>Late</th>
+                        <th>Leave</th>
+                        <th>Percentage</th>
+                    </tr>
+                </thead>
+
+                <tbody id="analyticsSectionTable">
+                    <tr>
+                        <td colspan="7">Select a class to view analytics.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3>Attendance Performance</h3>
+        <div id="analyticsBars">
+            <p>Select a class to view performance.</p>
+        </div>
+    </div>
+    
+
+    <div class="panel">
+        <h3>Analytics Summary</h3>
+        <p id="analyticsSummary">
+            Select a class to generate the summary.
+        </p>
+    </div>
+
+</section>
+
+        
+<!-- NOTIFICATIONS -->
+<section id="notifications" class="page">
+
+    <button type="button" class="btn"
+        onclick="showPage('main-menu')">
+        ← Main Menu
+    </button>
+
+    <div class="page-header">
+        <h2>Notifications</h2>
+        <p>Attendance alerts and important updates.</p>
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h3>Total Notifications</h3>
+            <h2 id="totalNotifications">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Unread Notifications</h3>
+            <h2 id="unreadNotifications">0</h2>
+        </div>
+
+    </div>
+
+    <div class="panel">
+        <h3>Notification History</h3>
+
+        <button type="button" class="btn"
+            id="clearNotifications">
+            Clear All Notifications
+        </button>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Notification</th>
+                        <th>Type</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="notificationTable">
+                    <tr>
+                        <td colspan="5">No notifications available.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+
+        
+<!-- REPORTS MANAGEMENT -->
+<section id="reports" class="page">
+
+    <button type="button" class="btn"
+        onclick="showPage('main-menu')">
+        ← Main Menu
+    </button>
+
+    <div class="page-header">
+        <h2>Reports</h2>
+        <p>Download student attendance reports.</p>
+    </div>
+
+    <div class="panel">
+        <h3>Generate Attendance Report</h3>
+
+        <div class="form-group">
+            <label for="reportClass">Select Class</label>
+            <select id="analyticsClass">
+                <option value="">Select Class</option>
+                <option value="Class 1">Class 1</option>
+                <option value="Class 2">Class 2</option>
+                <option value="Class 3">Class 3</option>
+                <option value="Class 4">Class 4</option>
+                <option value="Class 5">Class 5</option>
+                <option value="Class 6">Class 6</option>
+                <option value="Class 7">Class 7</option>
+                <option value="Class 8">Class 8</option>
+                <option value="Class 9">Class 9</option>
+                <option value="Class 10">Class 10</option>
+            </select>
+        </div>
+
+        <button type="button" class="btn"
+            id="generateReport">
+            Generate Report
+        </button>
+
+        <div id="reportSummary"></div>
+    </div>
+
+    <div class="panel">
+        <h3>Student Attendance Report</h3>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Roll No</th>
+                        <th>Section</th>
+                        <th>Total</th>
+                        <th>Present</th>
+                        <th>Absent</th>
+                        <th>Late</th>
+                        <th>Leave</th>
+                        <th>Percentage</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="attendanceReportTable">
+                    <tr>
+                        <td colspan="10">Generate a report to view data.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+
+        
+<!-- LOGIN PAGE LINK -->
+<section id="login" class="page">
+    <div class="page-header">
+        <h2>Login</h2>
+        <p>Opening AttendPro Login...</p>
+    </div>
+
+    <a href="login.html" class="btn">
+        Go to Login →
+    </a>
+</section>
+
+<!-- REGISTER PAGE LINK -->
+<section id="register" class="page">
+    <div class="page-header">
+        <h2>Register</h2>
+        <p>Opening AttendPro Registration...</p>
+    </div>
+
+    <a href="register.html" class="btn">
+        Go to Register →
+    </a>
+</section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p>© 2026 AttendPro. Student Attendance Management System.</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
